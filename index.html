@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClickDungeon</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 16px 0 8px;
+      color: #f0c040;
+      text-shadow: 0 0 10px rgba(240, 192, 64, 0.4);
+      letter-spacing: 2px;
+    }
+
+    #game-wrapper {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    #canvas-container {
+      flex: 1;
+      min-width: 0;
+    }
+
+    canvas {
+      background: #0f0f23;
+      border: 2px solid #333;
+      border-radius: 8px;
+      display: block;
+      width: 100%;
+      image-rendering: pixelated;
+    }
+
+    #ui-panel {
+      width: 300px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel {
+      background: #16213e;
+      border: 1px solid #2a3a5c;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .panel h2 {
+      font-size: 0.85rem;
+      color: #f0c040;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #2a3a5c;
+      padding-bottom: 4px;
+    }
+
+    #log {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      max-height: 200px;
+      overflow-y: auto;
+      color: #aaa;
+    }
+
+    #log .damage { color: #e74c3c; }
+    #log .heal { color: #2ecc71; }
+    #log .loot { color: #f0c040; }
+    #log .info { color: #3498db; }
+    #log .synergy { color: #e040f0; }
+
+    #party-stats {
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    .hero-name { font-weight: bold; }
+
+    .hp-bar-container {
+      width: 100px;
+      height: 8px;
+      background: #333;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .hp-bar {
+      height: 100%;
+      background: #2ecc71;
+      border-radius: 4px;
+      transition: width 0.2s;
+    }
+
+    .hp-bar.low { background: #e74c3c; }
+    .hp-bar.medium { background: #f39c12; }
+
+    #dungeon-info {
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    #dungeon-info span {
+      color: #f0c040;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>CLICK DUNGEON</h1>
+  <div id="game-wrapper">
+    <div id="canvas-container">
+      <canvas id="game-canvas" width="640" height="480"></canvas>
+    </div>
+    <div id="ui-panel">
+      <div class="panel">
+        <h2>Dungeon</h2>
+        <div id="dungeon-info">
+          Floor: <span id="floor-num">1</span> &middot;
+          Room: <span id="room-num">1</span><br/>
+          Enemies: <span id="enemy-count">0</span> &middot;
+          Gold: <span id="gold-count">0</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Party</h2>
+        <div id="party-stats"></div>
+      </div>
+      <div class="panel">
+        <h2>Combat Log</h2>
+        <div id="log"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
